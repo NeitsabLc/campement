@@ -20,6 +20,7 @@
 | 2026-10-22 | Les détails privés de production appartiennent au projet Infra Homelab | Dépôt public |
 | 2026-11-25 | Aucun workflow de production dans ce dépôt : la promotion se lance depuis le dépôt de déploiement ; le jeton de déclenchement, propre à ce dépôt, ne sert qu'à la recette | Une promotion en production exige l'opérateur, pas un secret de CI |
 | 2026-10-28 | Code, tables et colonnes en français, par exception à la règle commune (code en anglais) | Vocabulaire métier SGDF entièrement français |
+| 2026-11-28 | Contrôle `garde-auteur` sur chaque PR vers `main` : seuls passent le propriétaire (sans commit ni poussée d'une App) et Dependabot sur ses fichiers ; actions et images après relance par le propriétaire ; toute la logique reste dans le YAML du workflow, qui ne récupère aucun code | Une PR n'est fusionnable que si son origine est établie ; un script ou une action du dépôt ferait dépendre le contrôle de fichiers qu'il contrôle |
 
 ## 02 Leçons apprises
 
