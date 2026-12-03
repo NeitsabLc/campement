@@ -36,6 +36,7 @@ branche ──PR──▶ CI ──squash──▶ main ──▶ PR Release Ple
 
 - Actions épinglées par SHA complet ; permissions en lecture par défaut.
 - Dependabot chaque semaine : Composer, npm, GitHub Actions, images Docker.
+- Une version tout juste publiée attend 3 jours avant d'être proposée (`cooldown`) ; les mises à jour de sécurité n'attendent pas.
 
 ### Garde d'auteur (`garde-auteur.yml`, sur chaque PR vers `main`)
 
