@@ -1,5 +1,12 @@
 # Historique des versions
 
+## [1.2.0](https://github.com/NeitsabLc/campement/compare/v1.1.3...v1.2.0) (2026-12-06)
+
+
+### Fonctionnalités
+
+* **sante:** route /health publique et healthcheck nginx associé ([#181](https://github.com/NeitsabLc/campement/issues/181)) ([6e204aa](https://github.com/NeitsabLc/campement/commit/6e204aa57c0c60721b731baf65db9a79178e5ce8))
+
 ## [1.1.3](https://github.com/NeitsabLc/campement/compare/v1.1.2...v1.1.3) (2026-11-29)
 
 
