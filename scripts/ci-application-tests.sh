@@ -29,6 +29,8 @@ esac
 
 if [ "$mode" != quality ]; then
     npm ci --prefer-offline --no-audit --no-fund
+    # Les navigateurs suivent la version du paquet verrouillé : une montée npm suffit.
+    npx --no-install playwright install --with-deps chromium firefox
 fi
 
 if [ "${CI_PHP_IMAGE_READY:-}" != true ]; then
@@ -112,10 +114,7 @@ if [ "$mode" != quality ]; then
     app_port="${published_port##*:}"
     APP_BASE_URL="http://127.0.0.1:$app_port"
     export APP_BASE_URL
-    docker run --rm --network host "$PLAYWRIGHT_IMAGE" \
-        curl --fail --retry 30 --retry-delay 2 --retry-all-errors "$APP_BASE_URL/login"
-    ./scripts/run-playwright-ci.sh test:accessibility
-    E2E_SKIP_CLEANUP=1
-    export E2E_SKIP_CLEANUP
-    ./scripts/run-playwright-ci.sh test:e2e
+    curl --fail --retry 30 --retry-delay 2 --retry-all-errors "$APP_BASE_URL/login"
+    npm run test:accessibility
+    npm run test:e2e
 fi

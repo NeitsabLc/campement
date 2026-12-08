@@ -53,8 +53,8 @@ PR ; toute sa logique est dans le YAML, testée par `tests/infrastructure/test_g
 prend donc effet qu'une fois fusionnée. Le rendre obligatoire se règle dans le ruleset de `main`, pas dans le dépôt.
 
 Refus à prévoir : un commit ou une poussée du propriétaire (« Update branch » compris) sur une branche Dependabot, et
-un commit de Dependabot repris sur une autre branche. Pour compléter une montée (par exemple l'image Playwright de la
-CI), reprendre le changement sur une branche neuve, avec des commits à son propre nom (après un `cherry-pick` :
+un commit de Dependabot repris sur une autre branche. Pour compléter une montée (par exemple un fichier que
+Dependabot ne suit pas), reprendre le changement sur une branche neuve, avec des commits à son propre nom (après un `cherry-pick` :
 `git commit --amend --reset-author`).
 Un journal des poussées qui ne remonte pas à la création de la branche est aussi refusé : supprimer la branche puis la
 recréer (Release Please recrée la sienne).
