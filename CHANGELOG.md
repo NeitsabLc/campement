@@ -1,5 +1,13 @@
 # Historique des versions
 
+## [1.2.1](https://github.com/NeitsabLc/campement/compare/v1.2.0...v1.2.1) (2026-12-08)
+
+
+### Corrections
+
+* **ci:** installer les navigateurs de test depuis le paquet Playwright verrouillé ([#187](https://github.com/NeitsabLc/campement/issues/187)) ([d606cbc](https://github.com/NeitsabLc/campement/commit/d606cbcd3445c57988459d6000711e54a14b72b8))
+* **ci:** monter Playwright en 1.65.1 avec l'image de test alignée ([#184](https://github.com/NeitsabLc/campement/issues/184)) ([e1ec250](https://github.com/NeitsabLc/campement/commit/e1ec2505eda152fbffdf28682abf6ffd953bfe11))
+
 ## [1.2.0](https://github.com/NeitsabLc/campement/compare/v1.1.3...v1.2.0) (2026-12-06)
 
 
