@@ -25,7 +25,7 @@ branche ──PR──▶ CI ──squash──▶ main ──▶ PR Release Ple
 | Job | Contrôle |
 |---|---|
 | Titre conventionnel | Titre de PR au format Conventional Commits (workflow réutilisable) |
-| Qualité rapide | Refus des versions PHP vulnérables, validation des versions et des configurations Compose |
+| Qualité rapide | Refus des versions PHP vulnérables, image Playwright de la recette alignée sur le verrou npm, validation des versions et des configurations Compose |
 | Secrets et dépendances | Trivy (vulnérabilités, secrets, configuration) publié dans GitHub Security ; Betterleaks |
 | Validation Liquibase | Changelogs validés sur une base isolée |
 | Tests applicatifs | Style, PHPStan, mapping Doctrine, PHPUnit |
@@ -36,6 +36,7 @@ branche ──PR──▶ CI ──squash──▶ main ──▶ PR Release Ple
 
 - Actions épinglées par SHA complet ; permissions en lecture par défaut.
 - Dependabot chaque semaine : Composer, npm, GitHub Actions, images Docker.
+- `PLAYWRIGHT_IMAGE` (`ci.yml`) n'est pas utilisée par la CI : le testeur de recette y lance la suite `tests/recette/`. Dependabot ne la suit pas ; à chaque montée de `@playwright/test`, reporter la version et le digest d'index (`docker buildx imagetools inspect`), sinon le contrôle de la qualité rapide échoue.
 - Une version tout juste publiée attend 3 jours avant d'être proposée (`cooldown`) ; les mises à jour de sécurité n'attendent pas.
 
 ### Garde d'auteur (`garde-auteur.yml`, sur chaque PR vers `main`)
