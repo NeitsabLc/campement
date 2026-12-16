@@ -54,6 +54,12 @@ final class PerimetreUtilisateur
             || (Utilisateur::ROLE_GROUPE === $utilisateur->getRole() && $utilisateur->getGroupe()?->getSejour() === $sejour);
     }
 
+    /** L'identité d'un gestionnaire multi-séjours relève de lui-même ou d'un administrateur. */
+    public function identiteEstModifiable(Utilisateur $cible, Utilisateur $connecte, ?Sejour $sejour, bool $estAdministrateur): bool
+    {
+        return $estAdministrateur || $cible === $connecte || !$this->possedeAutreSejour($cible, $sejour);
+    }
+
     public function possedeAutreSejour(Utilisateur $utilisateur, ?Sejour $sejour): bool
     {
         foreach ($utilisateur->getSejoursGeres() as $sejourGere) {

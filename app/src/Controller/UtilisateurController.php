@@ -11,6 +11,7 @@ use App\Repository\GroupeRepository;
 use App\Repository\SejourRepository;
 use App\Repository\UtilisateurRepository;
 use App\Service\InvitationUtilisateur;
+use App\Service\NotificationChangementAdresse;
 use App\Service\PerimetreUtilisateur;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -39,6 +40,7 @@ final class UtilisateurController extends AbstractController
         GroupeRepository $groupes,
         PerimetreUtilisateur $perimetre,
         InvitationUtilisateur $invitation,
+        NotificationChangementAdresse $notificationAdresse,
         EntityManagerInterface $entityManager,
         ?string $id = null,
     ): Response {
@@ -83,13 +85,13 @@ final class UtilisateurController extends AbstractController
             ];
         }
         $erreurs = [];
+        $utilisateurModifie = null;
 
         if ($request->isMethod('POST')) {
             if (!$this->isCsrfTokenValid('creer_utilisateur', $request->request->getString('_token'))) {
                 throw $this->createAccessDeniedException('Jeton CSRF invalide.');
             }
 
-            $utilisateurModifie = null;
             if ('' !== $donnees['utilisateur_id']) {
                 $utilisateurModifie = Uuid::isValid($donnees['utilisateur_id'])
                     ? $utilisateurs->find($donnees['utilisateur_id'])
@@ -121,6 +123,14 @@ final class UtilisateurController extends AbstractController
                 && Utilisateur::ROLE_GESTIONNAIRE !== $donnees['role']
                 && $perimetre->possedeAutreSejour($utilisateurModifie, $sejourSelectionne)) {
                 $erreurs[] = 'Le rôle de ce gestionnaire multi-séjours ne peut être modifié que par un administrateur.';
+            }
+            if ($utilisateurModifie instanceof Utilisateur
+                && !$perimetre->identiteEstModifiable($utilisateurModifie, $connecte, $sejourSelectionne, $estAdministrateur)
+                && !$utilisateurModifie->possedeIdentite($donnees['prenom'], $donnees['nom'], $donnees['email'])) {
+                $erreurs[] = 'Le prénom, le nom et l’adresse électronique de ce gestionnaire multi-séjours ne peuvent être modifiés que par un administrateur.';
+                $donnees['prenom'] = $utilisateurModifie->getPrenom();
+                $donnees['nom'] = $utilisateurModifie->getNom();
+                $donnees['email'] = $utilisateurModifie->getEmail();
             }
 
             $sejoursChoisis = [];
@@ -163,6 +173,7 @@ final class UtilisateurController extends AbstractController
             if ([] === $erreurs) {
                 $creation = !$utilisateurModifie instanceof Utilisateur;
                 $utilisateur = $utilisateurModifie ?? new Utilisateur();
+                $ancienneAdresse = $creation ? null : $utilisateur->getEmail();
                 foreach ($utilisateur->getSejoursGeres()->toArray() as $ancienSejour) {
                     if ($estAdministrateur || $ancienSejour === $sejourSelectionne) {
                         $utilisateur->removeSejourGere($ancienSejour);
@@ -181,6 +192,10 @@ final class UtilisateurController extends AbstractController
                     $invitation->envoyer($utilisateur);
                 } else {
                     $entityManager->flush();
+                    if (null !== $ancienneAdresse && $ancienneAdresse !== $utilisateur->getEmail()
+                        && !$notificationAdresse->envoyer($utilisateur, $ancienneAdresse)) {
+                        $this->addFlash('error', 'L’ancienne adresse électronique n’a pas pu être prévenue de la modification.');
+                    }
                 }
 
                 $this->addFlash('success', sprintf(
@@ -215,6 +230,8 @@ final class UtilisateurController extends AbstractController
             ? new Response(status: Response::HTTP_UNPROCESSABLE_ENTITY)
             : null;
 
+        $utilisateurAffiche = $utilisateurModifie ?? $utilisateurRoute;
+
         return $this->render($vue, [
             'utilisateurs' => $utilisateursVisibles,
             'sejours' => $sejoursAccessibles,
@@ -223,6 +240,8 @@ final class UtilisateurController extends AbstractController
             'roles' => $rolesAccessibles,
             'est_administrateur' => $estAdministrateur,
             'donnees' => $donnees,
+            'identite_modifiable' => !$utilisateurAffiche instanceof Utilisateur
+                || $perimetre->identiteEstModifiable($utilisateurAffiche, $connecte, $sejourSelectionne, $estAdministrateur),
             'erreurs' => $erreurs,
         ], $reponseValidation);
     }

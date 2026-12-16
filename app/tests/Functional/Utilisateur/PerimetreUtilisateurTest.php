@@ -56,7 +56,7 @@ final class PerimetreUtilisateurTest extends WebTestCase
             self::assertResponseIsSuccessful();
             $formulaire = $crawler->selectButton('Enregistrer l’utilisateur')->form([
                 'prenom' => 'Camille',
-                'nom' => 'Modifiée',
+                'nom' => 'Multi-séjours',
                 'email' => $cible->getEmail(),
                 'role' => Utilisateur::ROLE_GESTIONNAIRE,
             ]);
