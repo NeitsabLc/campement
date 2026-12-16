@@ -1,5 +1,24 @@
 # Historique des versions
 
+## [1.2.1](https://github.com/NeitsabLc/campement/compare/v1.2.0...v1.2.1) (2026-12-16)
+
+
+### Corrections
+
+* **ci:** installer les navigateurs de test depuis le paquet Playwright verrouillé ([#187](https://github.com/NeitsabLc/campement/issues/187)) ([d606cbc](https://github.com/NeitsabLc/campement/commit/d606cbcd3445c57988459d6000711e54a14b72b8))
+* **ci:** monter Playwright en 1.65.1 avec l'image de test alignée ([#184](https://github.com/NeitsabLc/campement/issues/184)) ([e1ec250](https://github.com/NeitsabLc/campement/commit/e1ec2505eda152fbffdf28682abf6ffd953bfe11))
+* **ci:** rétablir l'image Playwright lue par le testeur de recette ([#192](https://github.com/NeitsabLc/campement/issues/192)) ([67a5233](https://github.com/NeitsabLc/campement/commit/67a523346bb597ead6995aac4c9da2601092265b))
+* **deps:** garder Symfony dans la série 8.1 et monter ses correctifs ([#201](https://github.com/NeitsabLc/campement/issues/201)) ([3e65d54](https://github.com/NeitsabLc/campement/commit/3e65d54d6440e183b791a1121680ad45169bdc9f))
+* **deps:** monter masterminds/html5 en 2.13.0 ([#194](https://github.com/NeitsabLc/campement/issues/194)) ([201c74e](https://github.com/NeitsabLc/campement/commit/201c74e530ae942250f0545502840abad5bd9627))
+* **deps:** monter setasign/fpdi en 2.6.11 ([#196](https://github.com/NeitsabLc/campement/issues/196)) ([55ec02b](https://github.com/NeitsabLc/campement/commit/55ec02b96e014485cf301be8125ec03a0b470139))
+
+
+### Dépendances
+
+* **deps:** bump @playwright/test, playwright-core ([#186](https://github.com/NeitsabLc/campement/issues/186)) ([c321c5a](https://github.com/NeitsabLc/campement/commit/c321c5aaef6fb5792e1750df51e80e0232ea688a))
+* **deps:** bump phpstan/phpdoc-parser ([#189](https://github.com/NeitsabLc/campement/issues/189)) ([124ec76](https://github.com/NeitsabLc/campement/commit/124ec76a7d278ce34d9f25ce33377018968c7136))
+* **deps:** bump the actions-github group across 1 directory with 4 updates ([#193](https://github.com/NeitsabLc/campement/issues/193)) ([00ece6f](https://github.com/NeitsabLc/campement/commit/00ece6f3eff3eb126718a5e4bc0492ffead94874))
+
 ## [1.2.0](https://github.com/NeitsabLc/campement/compare/v1.1.3...v1.2.0) (2026-12-06)
 
 
