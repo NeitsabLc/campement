@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c4d88c5a9c20334ab02a86ba6d45b5c2",
+    "content-hash": "1ee112d26bb186b3887774fb15372055",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -7694,16 +7694,16 @@
         },
         {
             "name": "symfony/ux-turbo",
-            "version": "v3.7.0",
+            "version": "v3.9.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ux-turbo.git",
-                "reference": "0a21824980e0e6d79da464d7ad3b9d3beb9a46af"
+                "reference": "56c01d9a854dfbb039f73f8f78e5757eae2ae586"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ux-turbo/zipball/0a21824980e0e6d79da464d7ad3b9d3beb9a46af",
-                "reference": "0a21824980e0e6d79da464d7ad3b9d3beb9a46af",
+                "url": "https://api.github.com/repos/symfony/ux-turbo/zipball/56c01d9a854dfbb039f73f8f78e5757eae2ae586",
+                "reference": "56c01d9a854dfbb039f73f8f78e5757eae2ae586",
                 "shasum": ""
             },
             "require": {
@@ -7726,7 +7726,7 @@
                 "symfony/expression-language": "^7.4|^8.0",
                 "symfony/form": "^7.4|^8.0",
                 "symfony/framework-bundle": "^7.4|^8.0",
-                "symfony/mercure-bundle": "^0.3.7|^0.4.1|^0.5|^0.6",
+                "symfony/mercure-bundle": "^0.3.7|^0.4.1|^0.5|^0.6|^0.7",
                 "symfony/messenger": "^7.4|^8.0",
                 "symfony/property-access": "^7.4|^8.0",
                 "symfony/security-core": "^7.4|^8.0",
@@ -7774,7 +7774,7 @@
                 "turbo-stream"
             ],
             "support": {
-                "source": "https://github.com/symfony/ux-turbo/tree/v3.7.0"
+                "source": "https://github.com/symfony/ux-turbo/tree/v3.9.1"
             },
             "funding": [
                 {
@@ -7794,8 +7794,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-04T08:53:23+00:00",
-            "published-time": "2026-11-04T08:54:43+00:00"
+            "time": "2026-12-16T10:24:25+00:00",
+            "published-time": "2026-12-16T10:25:04+00:00"
         },
         {
             "name": "symfony/validator",
