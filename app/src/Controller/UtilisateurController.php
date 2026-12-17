@@ -173,7 +173,7 @@ final class UtilisateurController extends AbstractController
             if ([] === $erreurs) {
                 $creation = !$utilisateurModifie instanceof Utilisateur;
                 $utilisateur = $utilisateurModifie ?? new Utilisateur();
-                $ancienneAdresse = $creation ? null : $utilisateur->getEmail();
+                $ancienneAdresse = (string) $utilisateurModifie?->getEmail();
                 foreach ($utilisateur->getSejoursGeres()->toArray() as $ancienSejour) {
                     if ($estAdministrateur || $ancienSejour === $sejourSelectionne) {
                         $utilisateur->removeSejourGere($ancienSejour);
@@ -192,7 +192,7 @@ final class UtilisateurController extends AbstractController
                     $invitation->envoyer($utilisateur);
                 } else {
                     $entityManager->flush();
-                    if (null !== $ancienneAdresse && $ancienneAdresse !== $utilisateur->getEmail()
+                    if ($ancienneAdresse !== $utilisateur->getEmail()
                         && !$notificationAdresse->envoyer($utilisateur, $ancienneAdresse)) {
                         $this->addFlash('error', 'L’ancienne adresse électronique n’a pas pu être prévenue de la modification.');
                     }
