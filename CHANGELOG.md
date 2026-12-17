@@ -1,5 +1,17 @@
 # Historique des versions
 
+## [1.3.0](https://github.com/NeitsabLc/campement/compare/v1.2.1...v1.3.0) (2026-12-17)
+
+
+### Fonctionnalités
+
+* **comptes:** préciser qui modifie l'identité d'un gestionnaire et accepter les documents de 10 Mo ([#204](https://github.com/NeitsabLc/campement/issues/204)) ([36576f1](https://github.com/NeitsabLc/campement/commit/36576f13287ec8531d52a825cfb4ff26f5e92072))
+
+
+### Dépendances
+
+* **deps:** bump twig/extra-bundle ([#200](https://github.com/NeitsabLc/campement/issues/200)) ([bc944c2](https://github.com/NeitsabLc/campement/commit/bc944c2c2442372298e4d6f8fada9701da17d299))
+
 ## [1.2.1](https://github.com/NeitsabLc/campement/compare/v1.2.0...v1.2.1) (2026-12-16)
 
 
