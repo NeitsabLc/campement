@@ -1,5 +1,17 @@
 # Historique des versions
 
+## [1.3.1](https://github.com/NeitsabLc/campement/compare/v1.3.0...v1.3.1) (2026-12-17)
+
+
+### Corrections
+
+* **deps:** PHP 8.4.29 ([#211](https://github.com/NeitsabLc/campement/issues/211)) ([82c549c](https://github.com/NeitsabLc/campement/commit/82c549c97aaac2945d5f335dec486882bc90478b))
+
+
+### Refactorisation
+
+* **types:** rendre le code valide sous PHPStan 2.4 ([#209](https://github.com/NeitsabLc/campement/issues/209)) ([3294512](https://github.com/NeitsabLc/campement/commit/3294512f1c9fb55d70b341f792215dbeedfe6b05))
+
 ## [1.3.0](https://github.com/NeitsabLc/campement/compare/v1.2.1...v1.3.0) (2026-12-17)
 
 
