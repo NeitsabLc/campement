@@ -83,6 +83,7 @@ L’application gère :
 * la connexion et la déconnexion par requête POST protégée par CSRF ;
 * l’obligation éventuelle de modifier son mot de passe ;
 * l’envoi d’un e-mail lors de la création d’un utilisateur ;
+* l’envoi d’un e-mail à l’ancienne adresse quand l’adresse d’un compte est modifiée depuis la gestion des utilisateurs ;
 * la demande de réinitialisation de mot de passe ;
 * un jeton de réinitialisation temporaire et à usage unique.
 
@@ -99,6 +100,8 @@ Les règles transversales sont les suivantes :
 
 * un administrateur accède à tous les séjours ;
 * un gestionnaire accède uniquement aux séjours auxquels il est affecté ;
+* le prénom, le nom et l’adresse électronique d’un gestionnaire affecté à plusieurs séjours ne sont modifiables
+  que par lui-même ou par un administrateur ;
 * les pages métier nécessitent un séjour courant accessible ;
 * le module Intendance doit être actif pour accéder aux pages correspondantes ;
 * toutes les listes et écritures métier sont filtrées par le séjour courant ;
@@ -334,7 +337,7 @@ propose l’annulation du mouvement.
 - Un participant appartient à une unité ; il est `jeune` ou `adulte`, avec identité, date de naissance, coordonnées,
   contacts des parents et d'urgence, qualifications (BAFD, DSF, ASF, BAFA, autre diplôme) et période de présence.
 - Documents du dossier : autorisation de départ en camp, fiche sanitaire, vaccins, qualification.
-  Formats PDF, JPEG ou PNG, 10 Mo au plus, stockés sous un nom aléatoire hors de l'espace web.
+  Formats PDF, JPEG ou PNG, 10 Mo au plus par fichier et 20 Mo par envoi, stockés sous un nom aléatoire hors de l'espace web.
 - Les présences des participants sont suivies jour par jour.
 
 ### Situations particulières

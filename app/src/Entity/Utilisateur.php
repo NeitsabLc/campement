@@ -195,6 +195,11 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    public function possedeIdentite(string $prenom, string $nom, string $email): bool
+    {
+        return $this->prenom === $prenom && $this->nom === $nom && $this->email === $email;
+    }
+
     /** @return list<string> */
     public function getRoles(): array
     {

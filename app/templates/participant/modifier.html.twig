@@ -22,7 +22,7 @@
         {% endif %}
     </form>
     <section class="participant-documents">
-        <header><h2>Documents administratifs</h2><p>Formats acceptés : PDF, JPG, JPEG et PNG — 10 Mo maximum par fichier.</p></header>
+        <header><h2>Documents administratifs</h2><p>Formats acceptés : PDF, JPG, JPEG et PNG — 10 Mo maximum par fichier, 20 Mo par envoi.</p></header>
         <div class="document-categories">
             {% for type_document in types_documents %}
                 {% set documents = participant.documents|filter(document => document.type == type_document) %}

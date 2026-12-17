@@ -54,6 +54,9 @@ jobs:
       - name: Vérifier l’image Playwright déclarée pour la recette
         run: python3 tests/infrastructure/test_image_playwright.py
 
+      - name: Vérifier la taille de document acceptée
+        run: python3 tests/infrastructure/test_taille_documents.py
+
       - name: Vérifier la série Symfony
         run: python3 tests/infrastructure/test_serie_symfony.py
 

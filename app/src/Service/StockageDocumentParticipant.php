@@ -10,6 +10,7 @@ use Symfony\Component\Uid\Uuid;
 final class StockageDocumentParticipant
 {
     public const TAILLE_MAXIMALE = 10 * 1024 * 1024;
+    private const MESSAGE_TAILLE = 'Chaque fichier doit peser au maximum 10 Mo.';
     private const EXTENSIONS_PAR_MIME = [
         'application/pdf' => 'pdf',
         'image/jpeg' => 'jpg',
@@ -22,11 +23,14 @@ final class StockageDocumentParticipant
 
     public function valider(UploadedFile $fichier): ?string
     {
+        if (UPLOAD_ERR_INI_SIZE === $fichier->getError()) {
+            return self::MESSAGE_TAILLE;
+        }
         if (!$fichier->isValid()) {
             return 'Le transfert du fichier a échoué.';
         }
         if ($fichier->getSize() > self::TAILLE_MAXIMALE) {
-            return 'Chaque fichier doit peser au maximum 10 Mo.';
+            return self::MESSAGE_TAILLE;
         }
         if (!isset(self::EXTENSIONS_PAR_MIME[$fichier->getMimeType() ?? ''])) {
             return 'Seuls les fichiers PDF, JPG, JPEG et PNG sont acceptés.';
