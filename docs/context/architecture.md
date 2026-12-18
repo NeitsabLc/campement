@@ -62,7 +62,7 @@ Campement/
 │  └─ tests/                 PHPUnit : Unit/, Functional/
 ├─ database/changelog/       Liquibase : versioned/, dev/
 ├─ docker/                   images php, nginx, postgres, liquibase (+ scripts maintenance)
-├─ tests/                    Playwright : accessibility/, e2e/, infrastructure/
+├─ tests/                    Playwright : accessibility/, e2e/, recette/, infrastructure/
 ├─ scripts/                  scripts CI, smoke test et vérification des images
 ├─ compose*.yaml             dev, production, livraison par images (release)
 └─ Makefile                  point d'entrée des commandes
@@ -125,7 +125,7 @@ de mouvement est, lui, unique globalement.
 | Cloisonnement par séjour et par unité | PHPUnit (tests fonctionnels) | `make test` | L'accès aux données change |
 | Accessibilité | Playwright + Axe | `make test-accessibility` | L'interface change |
 | Parcours | Playwright | `make test-e2e` | Un parcours change |
-| Parcours sur la recette déployée | Playwright (`tests/recette/`) | `make test-recette` | Avant une promotion en production (par `verificateur` mode recette, voir `infra.md` §07) |
+| Parcours sur la recette déployée | Playwright (`tests/recette/`) | `make test-recette` | Avant une promotion en production (par `controleur` mode recette, voir `infra.md` §07) |
 
 ## 09 Flux et frontières de sécurité
 
