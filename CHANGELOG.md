@@ -1,5 +1,17 @@
 # Historique des versions
 
+## [1.3.2](https://github.com/NeitsabLc/campement/compare/v1.3.1...v1.3.2) (2026-12-18)
+
+
+### Dépendances
+
+* **deps:** bump symfony/stimulus-bundle ([#202](https://github.com/NeitsabLc/campement/issues/202)) ([06629ce](https://github.com/NeitsabLc/campement/commit/06629cecf1672be5dd82ef6bf9aa44e5b0142737))
+
+
+### Documentation
+
+* agent de contrôle de recette, dossier de tests et contrôles exigés ([#212](https://github.com/NeitsabLc/campement/issues/212)) ([91d6923](https://github.com/NeitsabLc/campement/commit/91d692300012da4616191584c5dc045d2090910f))
+
 ## [1.3.1](https://github.com/NeitsabLc/campement/compare/v1.3.0...v1.3.1) (2026-12-17)
 
 
