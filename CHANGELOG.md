@@ -1,5 +1,18 @@
 # Historique des versions
 
+## [1.3.2](https://github.com/NeitsabLc/campement/compare/v1.3.1...v1.3.2) (2026-12-20)
+
+
+### Dépendances
+
+* **deps:** bump doctrine/orm from 3.7.6 to 3.8.0 in /app ([#207](https://github.com/NeitsabLc/campement/issues/207)) ([3f796eb](https://github.com/NeitsabLc/campement/commit/3f796eb556e76e8b82fdd458fff7724689eb5b57))
+* **deps:** bump symfony/stimulus-bundle ([#202](https://github.com/NeitsabLc/campement/issues/202)) ([06629ce](https://github.com/NeitsabLc/campement/commit/06629cecf1672be5dd82ef6bf9aa44e5b0142737))
+
+
+### Documentation
+
+* agent de contrôle de recette, dossier de tests et contrôles exigés ([#212](https://github.com/NeitsabLc/campement/issues/212)) ([91d6923](https://github.com/NeitsabLc/campement/commit/91d692300012da4616191584c5dc045d2090910f))
+
 ## [1.3.1](https://github.com/NeitsabLc/campement/compare/v1.3.0...v1.3.1) (2026-12-17)
 
 
